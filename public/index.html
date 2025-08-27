@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Header Parser Microservice</title>
+  </head>
+  <body>
+    <h1>Header Parser Microservice</h1>
+    <p>This microservice returns information about your request headers.</p>
+    <button onclick="fetchWhoAmI()">Get Your Information</button>
+    <pre id="result"></pre>
+
+    <script>
+      async function fetchWhoAmI() {
+        const response = await fetch("/api/whoami");
+        const data = await response.json();
+        document.getElementById("result").textContent = JSON.stringify(
+          data,
+          null,
+          2
+        );
+      }
+    </script>
+  </body>
+</html>
